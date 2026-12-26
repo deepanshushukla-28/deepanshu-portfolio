@@ -1,39 +1,32 @@
 # Deepanshu Shukla — Full-Stack Developer Portfolio
 
-A fast, responsive, zero-build developer portfolio built for **Deepanshu Shukla** (B.Tech 3rd Year, Full-Stack Developer) using semantic HTML, modern CSS, and vanilla JavaScript.
+Portfolio synced directly with Deepanshu Shukla's resume (**B.Tech Computer Science, GLA University, Mathura — June 2028**).
 
 ## Included Features
-- **3D Interactive Effects**: Floating CSS 3D orbital wireframe cube in the Hero + pointer-tracked 3D perspective tilt with dynamic glare on cards (disabled automatically on touch & `prefers-reduced-motion`)
-- **On-Device AI Portfolio Assistant (`Deepanshu AI`)**: Interactive chat drawer with quick-prompt chips answering questions about internships, MERN tech stack, Jan Samadhan, GLA University Mathura, recruiter summary, and contact links — works offline with zero API keys
-- **Open for Internships Banner**: Dedicated recruiter-ready CTA section with one-click email, LinkedIn, GitHub, live project link, and AI recruiter summary launcher
-- Dark & light mode toggle (remembers preference via `localStorage`)
-- Interactive hero code window (`profile.ts`, `stack.json`, `status.sh`)
-- Filterable Projects section (`All`, `Full-Stack`, `Frontend`, `Backend & API`) with custom SVG previews
-- Interactive Case Study modal with keyboard navigation (`Escape` to close)
-- Copy-to-clipboard email buttons with toast feedback
-- Validated contact form with `mailto:` handoff
-- Mobile-responsive navigation drawer and scroll-reveal animations
+- **3D Interactive Effects**: Pure CSS 3D orbital wireframe cube in the Hero + pointer-tracked 3D card tilt & dynamic glare (disabled on touch & `prefers-reduced-motion`)
+- **On-Device Resume AI Assistant (`Deepanshu AI`)**: Interactive chat drawer synced to resume projects, 300+ DSA achievements, certifications, education, skills & contact info (zero API key required)
+- **Open for Internships Hub**: Dedicated recruiter banner with direct email, AI summary launcher, LinkedIn, GitHub & JanSamadhan links
+- **Real Resume Projects**:
+  - **JanSamadhan — Citizen Grievance Redressal System** (Live on Vercel: https://jan-samadhan-seven.vercel.app/)
+  - **Smart Attendance System — Face Recognition**
+- **Achievements & Certifications**: 300+ DSA problems, Google Big Code Challenge, CodeChef contests + Udemy (Java), HackerRank (Python), Google (AI Workshop), GeeksforGeeks (MongoDB)
+- **Education Timeline**: B.Tech CS — GLA University, Mathura (Expected June 2028)
+- Dark & light mode toggle (`localStorage`), project category filters, Case Study modal (`Escape` support), copy-email toast, and validated contact form
 
-## Profile Details Configured
-- **Name**: Deepanshu Shukla (B.Tech 3rd Year — Full-Stack Developer)
-- **University**: GLA University, Mathura
-- **Email**: `deepanshushukla60@gmail.com`
+## Contact Details Configured
+- **University Email**: `deepanshu.shukla_cs24@gla.ac.in`
+- **Personal Email**: `deepanshushukla60@gmail.com`
+- **Location**: Bidhuna, UP, India
 - **GitHub**: https://github.com/deepanshushukla-28
 - **LinkedIn**: https://www.linkedin.com/in/deepanshu-shukla-a739812a1
-- **Featured Live Project**: Jan Samadhan — https://jan-samadhan-seven.vercel.app/
+- **Live Portfolio**: https://deepanshushukla-28.github.io/deepanshu-portfolio/
 
-## Customize Remaining Details
-1. **Other Projects**: Replace the remaining template cards in `index.html` and `projectDetails` in `script.js` with your other GitHub projects and live links.
-2. **Jan Samadhan Direct Repo**: Update the `GitHub` button link on the Jan Samadhan card (`index.html`) and `codeUrl` in `script.js` once you share its exact repository URL.
-3. **Resume**: Place your `resume.pdf` in this folder and point the Hero `Resume` link to `./resume.pdf`.
-
-## Run Locally
-Double-click `index.html`, or run a quick local server:
+## Push Latest Changes to GitHub
+Since the initial files were uploaded via GitHub API, pull once and push:
 ```powershell
-python -m http.server 5500
+cd "C:\Users\deepa\.gemini\antigravity\scratch\deepanshu-portfolio"
+git add .
+git commit -m "Sync portfolio with full resume details"
+git pull origin main --allow-unrelated-histories --no-rebase
+git push -u origin main
 ```
-Then open `http://localhost:5500`.
-
-## Free Deployment
-- **Vercel / Netlify**: Drag-and-drop this folder or connect your GitHub repo.
-- **GitHub Pages**: Push these files to a repo and enable **Settings → Pages → Deploy from branch (`main`)**.

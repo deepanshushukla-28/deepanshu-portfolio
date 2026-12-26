@@ -128,19 +128,20 @@
   /* ---------------- Project Case-Study Modal ---------------- */
   const projectDetails = {
     jansamadhan: {
-      category: "Live • Full-Stack (MERN)",
-      title: "Jan Samadhan",
+      category: "Live • Full-Stack (2026)",
+      title: "JanSamadhan — Citizen Grievance Redressal System",
       summary:
-        "A live full-stack MERN web application deployed on Vercel, built with React.js & Vite on the frontend and an Express.js + MongoDB backend secured with JWT authentication.",
+        "A full-stack citizen grievance redressal platform with separate dashboards for Citizens, Department Officers, and Administrators, deployed live on Vercel.",
       features: [
-        "Frontend built with React.js, Vite, CSS, Lucide React icons, and React Context API for shared state.",
-        "API communication handled via Axios / Fetch API against structured REST endpoints.",
-        "Backend powered by Node.js & Express.js with JWT authentication and middleware-based authorization.",
-        "Data persisted in MongoDB using Mongoose schemas, inspected with MongoDB Compass.",
-        "Developed using Git, GitHub, Visual Studio Code, Vite Dev Server, and Nodemon."
+        "Separate role-based dashboards for Citizens, Department Officers, and Administrators.",
+        "Citizens can register, submit grievances with category, title & description, and track real-time complaint status.",
+        "Officer Resolution Desk to automatically view, search, and filter department-specific complaints by status and priority.",
+        "Admin Portal to manage users, officers, complaint categories, and assign complaints to departments.",
+        "JWT-based authentication with role-based access control (RBAC) and protected routes for all three roles.",
+        "Notification system storing complaint creation, assignment, and status-update alerts in MongoDB."
       ],
       architecture:
-        "Decoupled client-server architecture: a Vite-bundled React SPA consuming Express.js REST APIs with JWT verification and authorization middleware protecting routes, backed by MongoDB via Mongoose.",
+        "React.js + Vite frontend (Context API, Lucide React, Axios / Fetch API) consuming Node.js + Express.js REST APIs with JWT verification and middleware-based authorization, backed by MongoDB & Mongoose.",
       stack: [
         "React.js",
         "Vite",
@@ -154,62 +155,28 @@
         "REST APIs",
         "JWT Auth",
         "MongoDB",
-        "Mongoose",
-        "Git & GitHub"
+        "Mongoose"
       ],
       codeUrl: "https://github.com/deepanshushukla-28",
       liveUrl: "https://jan-samadhan-seven.vercel.app/"
     },
-    splitledger: {
-      category: "Full-Stack",
-      title: "SplitLedger — Smart Expense Tracker",
+    attendance: {
+      category: "Full-Stack • Face Recognition (2026)",
+      title: "Smart Attendance System — Face Recognition",
       summary:
-        "A MERN expense manager helping hostel roommates and college groups record shared expenses, monitor monthly budgets, and minimize settlement transfers.",
+        "A real-time face recognition based attendance system that detects and identifies faces using a live camera, logs sessions via Express APIs, and generates automated reports.",
       features: [
-        "Secure user onboarding with hashed credentials and protected API routes.",
-        "Debt-simplification algorithm that reduces N-way group IOUs to minimal transfers.",
-        "Category-wise monthly analytics with responsive visual summaries.",
-        "CSV export for personal budgeting records."
+        "Detects and identifies faces in real-time using a live camera feed.",
+        "User registration with face data collection and secure storage of face encodings in MongoDB.",
+        "REST APIs built with Node.js + Express for attendance session management and report generation.",
+        "React.js frontend showing live attendance status and 'Unrecognised Face' alerts for unknown persons.",
+        "Automated attendance reports stored in MongoDB for admin review."
       ],
       architecture:
-        "React SPA communicating with an Express REST API using MongoDB aggregation pipelines for real-time balance and category rollups.",
-      stack: ["React", "Express.js", "MongoDB", "Node.js", "JWT Auth", "REST API"],
+        "React.js frontend integrated with a Face Recognition API and Node.js/Express REST backend handling encoding storage, session tracking, alerts, and automated report persistence in MongoDB.",
+      stack: ["React.js", "Node.js", "Express.js", "MongoDB", "Face Recognition API", "REST APIs"],
       codeUrl: "https://github.com/deepanshushukla-28",
-      liveUrl: "#projects"
-    },
-    quicklink: {
-      category: "Backend & API",
-      title: "QuickLink API — URL Shortener & Analytics",
-      summary:
-        "A production-style URL shortening backend engineered for low-latency redirects, abuse protection, and structured click analytics.",
-      features: [
-        "Deterministic Base62 short codes with optional custom aliases and expiry dates.",
-        "Redis cache-aside layer delivering fast redirect lookups.",
-        "Sliding-window rate limiter to prevent burst abuse on creation endpoints.",
-        "Interactive OpenAPI/Swagger documentation and Dockerized local setup."
-      ],
-      architecture:
-        "Express + PostgreSQL service paired with Redis for hot-key caching and rate limiting, containerized with Docker Compose for reproducible local deployment.",
-      stack: ["Node.js", "Express.js", "Redis", "PostgreSQL", "Docker", "OpenAPI"],
-      codeUrl: "https://github.com/deepanshushukla-28",
-      liveUrl: "#projects"
-    },
-    devnotes: {
-      category: "Frontend",
-      title: "DevNotes — Markdown Knowledge Base",
-      summary:
-        "A fast, distraction-free Markdown editor and study archive tailored for DSA notes, system design cheat sheets, and snippet storage.",
-      features: [
-        "Split-pane live Markdown preview with syntax-highlighted code blocks.",
-        "Instant fuzzy search and tag filtering across saved notes.",
-        "Keyboard shortcuts for creating, saving, and toggling preview modes.",
-        "Offline-first persistence with one-click JSON backup and import."
-      ],
-      architecture:
-        "Component-driven React + TypeScript architecture using debounced client storage writes and clean memoized search indexing.",
-      stack: ["React", "TypeScript", "Tailwind CSS", "LocalStorage", "Markdown"],
-      codeUrl: "https://github.com/deepanshushukla-28",
-      liveUrl: "#projects"
+      liveUrl: "https://github.com/deepanshushukla-28"
     }
   };
 
@@ -300,7 +267,7 @@
   /* ---------------- Copy Email ---------------- */
   document.querySelectorAll(".copy-email-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const email = btn.dataset.email || "deepanshushukla60@gmail.com";
+      const email = btn.dataset.email || "deepanshu.shukla_cs24@gla.ac.in";
       try {
         await navigator.clipboard.writeText(email);
         showToast(`Email copied: ${email}`);
@@ -368,7 +335,7 @@
     const message = fields.message.el.value.trim();
 
     const body = encodeURIComponent(`Hi Deepanshu,\n\n${message}\n\n— ${name} (${email})`);
-    const mailto = `mailto:deepanshushukla60@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    const mailto = `mailto:deepanshu.shukla_cs24@gla.ac.in?subject=${encodeURIComponent(subject)}&body=${body}`;
 
     showToast("Message ready — opening email client!");
     contactForm.reset();
@@ -439,10 +406,10 @@
 
   const aiGreeting = {
     text:
-      "Hi! I'm Deepanshu AI — an on-device assistant for Deepanshu Shukla's portfolio.\n\nAsk me about his internship availability, MERN tech stack, Jan Samadhan project, education, or contact details.",
+      "Hi! I'm Deepanshu AI — an on-device assistant synced with Deepanshu Shukla's resume.\n\nAsk me about JanSamadhan, Smart Attendance System, 300+ DSA problems, certifications, education, or internships.",
     links: [
-      { label: "Jan Samadhan Live", href: "https://jan-samadhan-seven.vercel.app/", external: true },
-      { label: "Email Deepanshu", href: "mailto:deepanshushukla60@gmail.com", external: false }
+      { label: "JanSamadhan Live", href: "https://jan-samadhan-seven.vercel.app/", external: true },
+      { label: "Email Deepanshu", href: "mailto:deepanshu.shukla_cs24@gla.ac.in", external: false }
     ]
   };
 
@@ -451,7 +418,7 @@
 
     if (/^(hi|hello|hey|namaste|hlo|yo)\b/.test(q)) {
       return {
-        text: "Hey! Nice to meet you. I can tell you about Deepanshu's full-stack skills, Jan Samadhan project, GLA University education, or internship availability.",
+        text: "Hey! I can walk you through Deepanshu's projects (JanSamadhan & Smart Attendance System), 300+ DSA achievements, certifications, GLA University education, or internship availability.",
         links: [{ label: "View Projects", href: "#projects", external: false }]
       };
     }
@@ -461,24 +428,39 @@
         text:
           "Yes — Deepanshu Shukla is actively Open for Internships!\n\n" +
           "• Roles: Full-Stack / Frontend / Backend Intern (MERN & Vite)\n" +
-          "• Mode: Remote or On-site (India)\n" +
-          "• Current: B.Tech 3rd Year, GLA University, Mathura\n" +
-          "• Direct Email: deepanshushukla60@gmail.com",
+          "• Batch: B.Tech CS, GLA University, Mathura (Expected June 2028)\n" +
+          "• Highlights: 300+ DSA solved, JanSamadhan (Live), Smart Attendance System\n" +
+          "• Contact: deepanshu.shukla_cs24@gla.ac.in",
         links: [
-          { label: "Email for Internship", href: "mailto:deepanshushukla60@gmail.com?subject=Internship%20Opportunity%20%E2%80%94%20Deepanshu%20Shukla", external: false },
+          { label: "Email for Internship", href: "mailto:deepanshu.shukla_cs24@gla.ac.in?subject=Internship%20Opportunity%20%E2%80%94%20Deepanshu%20Shukla", external: false },
           { label: "LinkedIn", href: "https://www.linkedin.com/in/deepanshu-shukla-a739812a1", external: true }
         ]
       };
     }
 
-    if (/(jan|samadhan|live|deploy|vercel|main project|best project|project)/.test(q)) {
+    if (/(attendance|face|recognition|camera|vision|unrecognised)/.test(q)) {
       return {
         text:
-          "Featured Live Project: Jan Samadhan\n\n" +
-          "• Live URL: jan-samadhan-seven.vercel.app\n" +
-          "• Frontend: React.js, Vite, JavaScript, CSS, React Context API, Lucide React, Axios / Fetch API\n" +
-          "• Backend: Node.js, Express.js, REST APIs, JWT Authentication, Middleware-based authorization\n" +
-          "• Database: MongoDB & Mongoose",
+          "Smart Attendance System — Face Recognition (2026)\n\n" +
+          "• Real-time camera detection & face identification\n" +
+          "• Stores face encodings securely in MongoDB\n" +
+          "• Node.js + Express REST APIs for sessions & automated reports\n" +
+          "• React.js live attendance UI with 'Unrecognised Face' alerts\n" +
+          "• Stack: React.js, Node.js, Express.js, MongoDB, Face Recognition API",
+        links: [{ label: "Projects Section", href: "#projects", external: false }]
+      };
+    }
+
+    if (/(jan|samadhan|grievance|citizen|officer|admin|live|vercel|project)/.test(q)) {
+      return {
+        text:
+          "JanSamadhan — Citizen Grievance Redressal System (2026)\n\n" +
+          "• Separate dashboards for Citizens, Department Officers & Administrators\n" +
+          "• Real-time complaint tracking & Officer Resolution Desk with status/priority filters\n" +
+          "• Admin Portal for users, officers, categories & department assignments\n" +
+          "• JWT authentication with role-based access control (RBAC)\n" +
+          "• MongoDB notification system for complaint creation & status alerts\n" +
+          "• Stack: React.js, Vite, Node.js, Express.js, MongoDB, JWT Auth",
         links: [
           { label: "Open Live App", href: "https://jan-samadhan-seven.vercel.app/", external: true },
           { label: "GitHub", href: "https://github.com/deepanshushukla-28", external: true }
@@ -486,26 +468,39 @@
       };
     }
 
-    if (/(stack|skill|tech|tool|frontend|backend|database|mongo|react|node|express|vite|jwt)/.test(q)) {
+    if (/(achieve|dsa|leetcode|codechef|hackerrank|cert|workshop|google|udemy|gfg|award)/.test(q)) {
       return {
         text:
-          "Deepanshu's Core Tech Stack:\n\n" +
-          "• Frontend: React.js, Vite, JavaScript, CSS, React Context API, Lucide React, Axios / Fetch API\n" +
-          "• Backend: Node.js, Express.js, REST APIs, JWT Auth, Middleware-based authorization\n" +
-          "• Database: MongoDB, Mongoose\n" +
-          "• Tools: Git, GitHub, VS Code, MongoDB Compass, Vite Dev Server, Nodemon",
-        links: [{ label: "See Skills Section", href: "#skills", external: false }]
+          "Achievements & Certifications:\n\n" +
+          "• 300+ DSA problems solved on LeetCode, CodeChef & HackerRank\n" +
+          "• Participated in Google Big Code Challenge (national-level)\n" +
+          "• Active CodeChef contest participant\n" +
+          "• Certificates: Java Programming (Udemy), Python Basic (HackerRank), Google AI Workshop (Google), MongoDB (GeeksforGeeks)",
+        links: [{ label: "Achievements Section", href: "#achievements", external: false }]
       };
     }
 
-    if (/(college|university|gla|mathura|education|degree|b\.?tech|year|study|about|who is)/.test(q)) {
+    if (/(stack|skill|tech|tool|frontend|backend|database|mongo|mysql|react|node|express|vite|jwt|python|java|firebase)/.test(q)) {
       return {
         text:
-          "Deepanshu Shukla is a B.Tech 3rd Year student at GLA University, Mathura (India), focused on full-stack web development using the MERN stack and Vite.",
-        links: [
-          { label: "About Section", href: "#about", external: false },
-          { label: "Journey", href: "#journey", external: false }
-        ]
+          "Deepanshu's Resume Tech Stack:\n\n" +
+          "• Languages: JavaScript (ES6+), Python, Java, HTML5, CSS3, SQL\n" +
+          "• Frontend: React.js, Vite, Tailwind CSS, Bootstrap, Context API, Lucide React, Axios / Fetch\n" +
+          "• Backend & AI: Node.js, Express.js, REST APIs, JWT Auth & RBAC, Firebase, JSON Structured Outputs\n" +
+          "• Database: MongoDB, Mongoose, MySQL\n" +
+          "• Tools: Git, GitHub, Unix, VS Code, Postman, npm, MongoDB Compass, Nodemon\n" +
+          "• Core CS: DSA, OOPs, OS, DBMS, Computer Architecture, Computer Network",
+        links: [{ label: "Skills Section", href: "#skills", external: false }]
+      };
+    }
+
+    if (/(college|university|gla|mathura|bidhuna|education|degree|b\.?tech|year|study|about|who is)/.test(q)) {
+      return {
+        text:
+          "Education:\n\n" +
+          "• Bachelor of Technology in Computer Science — GLA University, Mathura (Expected June 2028)\n" +
+          "• Core Focus: DSA, OOPs, Operating Systems, DBMS, Computer Architecture & Computer Networks",
+        links: [{ label: "Education Timeline", href: "#journey", external: false }]
       };
     }
 
@@ -513,13 +508,14 @@
       return {
         text:
           "Recruiter Summary — Deepanshu Shukla\n\n" +
-          "• B.Tech 3rd Year student at GLA University, Mathura\n" +
-          "• Full-Stack MERN Developer (React.js, Vite, Node.js, Express.js, MongoDB, Mongoose)\n" +
-          "• Hands-on with JWT authentication, middleware-based authorization, REST APIs, Context API & Axios/Fetch\n" +
-          "• Live deployed project: Jan Samadhan (Vercel)\n" +
-          "• Status: Actively Open for Internships (Remote / On-site India)",
+          "• B.Tech CS, GLA University, Mathura (June 2028) | Bidhuna, UP\n" +
+          "• 300+ DSA problems solved (LeetCode, CodeChef, HackerRank) & Google Big Code Challenge participant\n" +
+          "• Projects: JanSamadhan (Live MERN + JWT RBAC civic portal) & Smart Attendance System (Real-time Face Recognition)\n" +
+          "• Stack: JS, Python, Java, React.js, Vite, Node.js, Express.js, MongoDB, MySQL, Firebase\n" +
+          "• 4 Certificates: Udemy (Java), HackerRank (Python), Google (AI Workshop), GFG (MongoDB)\n" +
+          "• Status: Actively Open for Internships",
         links: [
-          { label: "Email Deepanshu", href: "mailto:deepanshushukla60@gmail.com", external: false },
+          { label: "Email Deepanshu", href: "mailto:deepanshu.shukla_cs24@gla.ac.in", external: false },
           { label: "LinkedIn", href: "https://www.linkedin.com/in/deepanshu-shukla-a739812a1", external: true },
           { label: "GitHub", href: "https://github.com/deepanshushukla-28", external: true }
         ]
@@ -529,13 +525,15 @@
     if (/(contact|email|mail|github|linkedin|reach|connect|social)/.test(q)) {
       return {
         text:
-          "You can reach Deepanshu directly here:\n\n" +
-          "• Email: deepanshushukla60@gmail.com\n" +
+          "Contact Deepanshu Shukla:\n\n" +
+          "• University Email: deepanshu.shukla_cs24@gla.ac.in\n" +
+          "• Personal Email: deepanshushukla60@gmail.com\n" +
+          "• Location: Bidhuna, UP, India\n" +
           "• GitHub: github.com/deepanshushukla-28\n" +
           "• LinkedIn: linkedin.com/in/deepanshu-shukla-a739812a1",
         links: [
-          { label: "Send Email", href: "mailto:deepanshushukla60@gmail.com", external: false },
-          { label: "GitHub", href: "https://github.com/deepanshushukla-28", external: true },
+          { label: "University Email", href: "mailto:deepanshu.shukla_cs24@gla.ac.in", external: false },
+          { label: "Personal Email", href: "mailto:deepanshushukla60@gmail.com", external: false },
           { label: "LinkedIn", href: "https://www.linkedin.com/in/deepanshu-shukla-a739812a1", external: true }
         ]
       };
@@ -543,18 +541,18 @@
 
     if (/(thank|thanks|thx|great|nice|awesome|cool)/.test(q)) {
       return {
-        text: "You're welcome! Let me know if you want Deepanshu's contact links or recruiter summary.",
+        text: "You're welcome! Let me know if you'd like Deepanshu's contact info, project breakdown, or recruiter summary.",
         links: [{ label: "Contact Section", href: "#contact", external: false }]
       };
     }
 
     return {
       text:
-        "I'm an on-device assistant trained on Deepanshu's portfolio details. Try asking about:\n" +
-        "• Internship availability\n" +
-        "• Tech stack & dev tools\n" +
-        "• Jan Samadhan live project\n" +
-        "• Recruiter summary or contact links",
+        "I'm synced directly with Deepanshu's resume. Try asking about:\n" +
+        "• JanSamadhan or Smart Attendance System\n" +
+        "• 300+ DSA & Certifications\n" +
+        "• Skills, Education, or Internship availability\n" +
+        "• Contact details & Recruiter summary",
       links: [
         { label: "Open for Internships", href: "#internship", external: false },
         { label: "Contact", href: "#contact", external: false }
